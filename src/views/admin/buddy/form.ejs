@@ -1,0 +1,138 @@
+<%- include('../../partials/header') %>
+
+    <div class="max-w-xl mx-auto bg-white p-6 rounded shadow">
+
+        <h1 class="text-2xl font-bold mb-6">
+            <%= buddy ? 'Cập nhật Buddy' : 'Tạo Buddy mới' %>
+        </h1>
+
+        <form action="<%= buddy ? '/api/v1/buddies/' + buddy._id + '?_method=PUT' : '/api/v1/buddies' %>" method="POST" enctype="multipart/form-data"
+            class="space-y-4">
+
+            <!-- NAME -->
+            <div>
+                <label class="block font-medium mb-1">Tên thú cưng</label>
+
+                <input type="text" name="name" value="<%= buddy ? buddy.name : '' %>" required
+                    class="w-full border rounded p-2 focus:ring-2 focus:ring-blue-500" />
+            </div>
+
+
+            <!-- CATEGORY -->
+            <div>
+                <label class="block font-medium mb-1">Category</label>
+
+                <select name="category" class="w-full border rounded p-2 focus:ring-2 focus:ring-blue-500" required>
+
+                    <option value="">-- Chọn Category --</option>
+
+                    <% categories.forEach(category=> { %>
+
+                        <option value="<%= category._id %>" <%=buddy && buddy.category &&
+                            buddy.category._id.toString()===category._id.toString() ? 'selected' : '' %>
+                            >
+
+                            <%= category.name %>
+
+                        </option>
+
+                        <% }) %>
+
+                </select>
+
+            </div>
+
+
+            <!-- AGE -->
+            <div>
+                <label class="block font-medium mb-1">Tuổi</label>
+
+                <input type="number" name="age" value="<%= buddy ? buddy.age : '' %>"
+                    class="w-full border rounded p-2 focus:ring-2 focus:ring-blue-500" />
+
+            </div>
+
+
+            <!-- GENDER -->
+            <div>
+
+                <label class="block font-medium mb-1">Giới tính</label>
+
+                <select name="gender" class="w-full border rounded p-2 focus:ring-2 focus:ring-blue-500">
+
+                    <option value="">-- Chọn giới tính --</option>
+
+                    <option value="Đực" <%=buddy && buddy.gender==='Đực' ? 'selected' : '' %>>
+                        Đực
+                    </option>
+
+                    <option value="cái" <%=buddy && buddy.gender==='cái' ? 'selected' : '' %>>
+                        Cái
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- BREED -->
+            <div>
+
+                <label class="block font-medium mb-1">Giống</label>
+
+                <input type="text" name="breed" value="<%= buddy ? buddy.breed : '' %>"
+                    class="w-full border rounded p-2 focus:ring-2 focus:ring-blue-500" />
+
+            </div>
+
+
+            <!-- IMAGE UPLOAD -->
+            <div>
+
+                <label class="block font-medium mb-1">Ảnh thú cưng</label>
+
+                <input type="file" name="image" accept="image/*" class="w-full" />
+
+                <% if (buddy && buddy.image) { %>
+
+                    <img src="/uploads/<%= buddy.image %>" class="mt-3 w-32 rounded shadow" />
+
+                    <% } %>
+
+            </div>
+
+
+            <!-- DESCRIPTION -->
+            <div>
+
+                <label class="block font-medium mb-1">Mô tả</label>
+
+                <textarea name="description" rows="4"
+                    class="w-full border rounded p-2 focus:ring-2 focus:ring-blue-500"><%= buddy ? buddy.description : '' %></textarea>
+
+            </div>
+
+
+            <!-- BUTTON -->
+            <div class="flex gap-3">
+
+                <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+
+                    <%= buddy ? 'Cập nhật Buddy' : 'Tạo Buddy' %>
+
+                </button>
+
+
+                <a href="/admin/buddy" class="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600">
+
+                    Quay lại
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <%- include('../../partials/footer') %>

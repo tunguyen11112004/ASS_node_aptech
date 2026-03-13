@@ -1,0 +1,52 @@
+<%- include('../../partials/header') %>
+
+    <div class="max-w-xl mx-auto bg-white p-6 rounded shadow">
+
+        <h1 class="text-2xl font-bold mb-6">
+            <%= category ? 'Cập nhật Category' : 'Tạo Category mới' %>
+        </h1>
+
+        <form action="<%= category ? '/api/v1/categories/' + category._id + '?_method=PUT' : '/api/v1/categories' %>"
+            method="POST" class="space-y-4">
+
+            <!-- NAME -->
+            <div>
+                <label class="block font-medium mb-1">
+                    Tên Category
+                </label>
+
+                <input type="text" name="name" value="<%= category ? category.name : '' %>" required
+                    class="w-full border rounded p-2 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+
+            </div>
+
+            <!-- DESCRIPTION -->
+            <div>
+
+                <label class="block font-medium mb-1">
+                    Mô tả
+                </label>
+
+                <textarea name="description" rows="4"
+                    class="w-full border rounded p-2 focus:outline-none focus:ring-2 focus:ring-blue-500"><%= category ? category.description : '' %></textarea>
+
+            </div>
+
+            <!-- BUTTON -->
+            <div class="flex gap-3">
+
+                <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+                    <%= category ? 'Cập nhật' : 'Tạo Category' %>
+                </button>
+
+                <a href="/admin/category" class="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600">
+                    Quay lại
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <%- include('../../partials/footer') %>

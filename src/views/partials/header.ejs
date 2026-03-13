@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title><%= pageTitle %></title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body class="bg-gray-100">
+
+<div class="flex min-h-screen">
+
+<!-- SIDEBAR -->
+<aside class="w-64 bg-gray-900 text-white p-6">
+
+<h2 class="text-2xl font-bold mb-8">Pet Admin</h2>
+
+<nav class="space-y-3">
+
+<a href="/api/v1/categories"
+class="block p-2 rounded hover:bg-gray-700">
+Category
+</a>
+
+<a href="/api/v1/buddies"
+class="block p-2 rounded hover:bg-gray-700">
+Buddy (Pets)
+</a>
+
+</nav>
+
+</aside>
+
+<!-- CONTENT -->
+<main class="flex-1 p-8">
